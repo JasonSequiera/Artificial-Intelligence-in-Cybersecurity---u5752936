@@ -1,27 +1,3 @@
-"""
-src/models/sirs.py — Synthetic Identity Risk Score (SIRS) composite scorer.
-
-The SIRS is the primary novel contribution of this dissertation (lit review §12 Gap 6).
-It synthesises outputs from all three model tiers into a single interpretable,
-analyst-facing metric with four risk tiers: LOW / MEDIUM / HIGH / CRITICAL.
-
-Architecture:
-  SIRS = Σ wᵢ · Scoreᵢ   (weighted sum, Bayesian-calibrated)
-
-Components:
-  1. ensemble_score   — max of XGBoost and LightGBM fraud probabilities
-  2. anomaly_score    — combined Isolation Forest + Autoencoder reconstruction error
-  3. coherence_score  — demographic coherence assessment (from src/features/demographic.py)
-  4. smoothness_score — manufactured normality signal (from src/features/behavioural.py)
-
-Calibration:
-  Weights are initialised from config.SIRS_WEIGHTS and optionally calibrated
-  via Bayesian optimisation (Optuna) on a validation set with known labels.
-
-Explainability:
-  Per-record SIRS decomposition shows which component drove the score,
-  enabling the regulator-friendly audit trail required by FCA Consumer Duty.
-"""
 
 import logging
 from pathlib import Path
@@ -38,18 +14,6 @@ logger = logging.getLogger(__name__)
 
 
 class SIRSScorer:
-    """
-    Synthetic Identity Risk Score composer.
-
-    Usage:
-        scorer = SIRSScorer()
-        sirs_df = scorer.score(
-            ensemble_scores  = xgb_probs,
-            anomaly_scores   = combined_anomaly,
-            coherence_scores = coherence_series,
-            smoothness_scores = smoothness_series,
-        )
-    """
 
     def __init__(self, weights: Optional[Dict[str, float]] = None):
         self.weights = weights or dict(cfg.SIRS_WEIGHTS)
@@ -70,12 +34,7 @@ class SIRSScorer:
         smoothness_scores: Optional[np.ndarray] = None,
         n: Optional[int]   = None,
     ) -> pd.DataFrame:
-        """
-        Compute SIRS for each record.
-
-        All score arrays must be in [0, 1] with 1 = highest fraud risk.
-        Returns a DataFrame with individual component scores and the composite SIRS.
-        """
+      
         if n is None:
             n = len(ensemble_scores)
 

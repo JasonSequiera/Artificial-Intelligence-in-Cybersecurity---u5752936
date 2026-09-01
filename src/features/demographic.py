@@ -1,17 +1,3 @@
-"""
-src/features/demographic.py — Demographic coherence feature engineering.
-
-Computes features that capture *internal inconsistency* in an identity profile —
-the signals that differentiate AI-generated 'manufactured normality' from genuinely
-messy human data (lit review §4.1, Yachamaneni et al. 2023).
-
-Key feature groups:
-  1. Name / email alignment score
-  2. Age / employment plausibility
-  3. Email domain risk (free vs disposable vs corporate)
-  4. Geographic coherence (postcode / address / distance)
-  5. Cross-field consistency flags
-"""
 
 import logging
 import re
@@ -63,13 +49,7 @@ def _name_to_tokens(name: str) -> List[str]:
 
 
 def name_email_alignment(name_col: pd.Series, email_col: pd.Series) -> pd.Series:
-    """
-    Compute alignment score [0, 1] between a person's name and email prefix.
-
-    Real users often have their name (or initials) in their email.
-    AI-generated profiles can exhibit suspiciously perfect alignment or
-    completely random mismatches (Yachamaneni et al., 2023).
-    """
+   
     scores = []
     for name, email in zip(name_col, email_col):
         name_tokens = set(_name_to_tokens(name))
@@ -90,22 +70,7 @@ def name_email_alignment(name_col: pd.Series, email_col: pd.Series) -> pd.Series
 
 
 def build_ieee_demographic_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Engineer demographic coherence features from the IEEE-CIS merged dataset.
 
-    Column reference:
-      P_emaildomain  — purchaser email domain
-      R_emaildomain  — recipient email domain
-      addr1, addr2   — billing zip-code prefix, country code
-      card1–card6    — card number prefix, bank, type, etc.
-      id_12          — identity check result
-      id_15          — found/new/not found device
-      id_28, id_29   — browser fingerprint consistency
-      id_30          — OS
-      id_31          — browser
-      DeviceType     — mobile / desktop
-      DeviceInfo     — OS + browser string
-    """
     feat = pd.DataFrame(index=df.index)
 
     # 1. Email domain risk scores
@@ -161,14 +126,7 @@ def build_ieee_demographic_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_lendingclub_demographic_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Engineer demographic coherence features from LendingClub data.
 
-    Key identity-coherence signals:
-      - Annual income vs loan amount ratio plausibility
-      - Employment length vs credit history age
-      - FICO range width (suspicious if very narrow or very wide)
-    """
     feat = pd.DataFrame(index=df.index)
 
     # 1. Debt-to-income ratio from stated values

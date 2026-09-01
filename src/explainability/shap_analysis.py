@@ -1,16 +1,4 @@
-"""
-src/explainability/shap_analysis.py — SHAP explainability for all tabular models.
 
-Per lit review §9 (Almalki & Masud 2025; Vallarino 2025) and FCA Consumer Duty:
-  - SHAP values are computed for ALL tabular models (LR, RF, XGBoost, LightGBM)
-  - Global explanations: summary plots, feature importance rankings
-  - Local explanations: waterfall plots for individual flagged identities
-  - SIRS component attribution: which component drove the composite score
-
-Additionally implements the novel 'manufactured normality' explainability challenge
-(lit review §9, Gap 4): explaining why a record was flagged for being TOO coherent,
-rather than anomalous in the traditional sense.
-"""
 
 import logging
 from pathlib import Path

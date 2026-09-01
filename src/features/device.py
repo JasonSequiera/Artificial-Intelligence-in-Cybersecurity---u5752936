@@ -199,15 +199,7 @@ def compute_shared_device_score(
     df: pd.DataFrame,
     edge_cols: list = cfg.GRAPH_EDGE_COLS,
 ) -> pd.Series:
-    """
-    Compute a scalar 'shared device risk' score per record based on how many
-    other applications share the same device / card / email-domain identifiers.
-
-    This is a simplified (non-graph) version of the relational signal computed
-    by the GAT in Level 3. It provides an early signal for Level 2 models.
-
-    Returns a Series with values in [0, ∞) — log-normalised for use as a feature.
-    """
+   
     scores = pd.Series(0.0, index=df.index)
     present_cols = [c for c in edge_cols if c in df.columns]
 

@@ -1,17 +1,4 @@
-"""
-src/imbalance/smote_strategy.py — SMOTE and Gaussian noise oversampling strategies.
 
-Implements the three competing imbalance-handling strategies compared in the
-dissertation's ablation study (lit review §7):
-
-  1. Standard SMOTE            (Cheah et al., 2023; Isangediok & Gajamannage, 2022)
-  2. GANified-SMOTE            (Charitou et al., 2021; Cheah et al., 2023)
-  3. Cost-sensitive learning   (Velarde et al., 2023; Zhang et al., 2023)
-  4. Gaussian noise injection  (Becerra-Suarez et al., 2025) — bonus comparator
-
-The module returns (X_resampled, y_resampled) ready for model training,
-except cost-sensitive which returns the original data plus class_weight.
-"""
 
 import logging
 from pathlib import Path
@@ -35,12 +22,7 @@ def apply_smote(
     k_neighbors: int = cfg.SMOTE_K_NEIGHBORS,
     random_state: int = cfg.RANDOM_STATE,
 ) -> Tuple[pd.DataFrame, pd.Series]:
-    """
-    Apply SMOTE (Synthetic Minority Over-sampling Technique).
 
-    Interpolates synthetic minority samples between existing minority-class
-    nearest neighbours in feature space.
-    """
     from imblearn.over_sampling import SMOTE
 
     logger.info("Applying SMOTE (k=%d, minority class count=%d)...",
@@ -217,11 +199,6 @@ def apply_cost_sensitive(
     X: pd.DataFrame,
     y: pd.Series,
 ) -> Tuple[pd.DataFrame, pd.Series, float]:
-    """
-    Return the original dataset unchanged plus the class weight scalar.
-    Pass the returned weight to model constructors (scale_pos_weight for XGBoost,
-    class_weight for sklearn models).
-    """
     weight = compute_class_weight(y)
     logger.info("Using cost-sensitive strategy (no resampling). Weight = %.2f", weight)
     return X, y, weight
@@ -235,12 +212,7 @@ def apply_gaussian_noise(
     sigma: float = cfg.GAUSSIAN_NOISE_STD,
     random_state: int = cfg.RANDOM_STATE,
 ) -> Tuple[pd.DataFrame, pd.Series]:
-    """
-    Inject Gaussian noise into existing minority-class samples to increase diversity.
-
-    Per Becerra-Suarez et al. (2025): σ=0.01 achieves near-perfect performance
-    while preserving distributional shape — lighter than SMOTE or GANs.
-    """
+  
     # Use explicit RNG to avoid NumPy FutureWarning about global state
     rng    = np.random.default_rng(random_state)
     X_num  = X.fillna(0).values.astype(np.float32)

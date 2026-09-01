@@ -1,21 +1,3 @@
-"""
-evaluation/metrics.py — Evaluation metrics for the JFPD.4 pipeline.
-
-Per the literature review methodology (§2): accuracy is explicitly EXCLUDED
-as a primary metric due to severe class imbalance (Chen et al. 2025; Papasavva 2025).
-
-Primary metrics:
-  - AUC-PR  (area under precision-recall curve) — most informative under imbalance
-  - F1-Score (harmonic mean of precision and recall, fraud class)
-  - Recall   (sensitivity / true positive rate — critical for fraud detection)
-  - MCC      (Matthews Correlation Coefficient — handles imbalance correctly)
-
-Secondary metrics (for completeness):
-  - AUC-ROC
-  - Precision
-
-All results are stored in a standardised dict and can be serialised to CSV/JSON.
-"""
 
 import logging
 import time

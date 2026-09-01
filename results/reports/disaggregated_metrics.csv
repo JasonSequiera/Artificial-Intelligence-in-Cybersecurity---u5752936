@@ -1,13 +1,13 @@
 model_name,cohort,n_cohort,aucpr,f1,recall,precision,mcc,roc_auc,detection_rate,mean_score,n_flagged,n_fraud_detected,n_fraud_total,n_false_alerts
-XGBoost  [ieee_fraud],ieee_fraud,1354,,,0.5569,,,,0.5569,0.5671,754,754,1354,0
-XGBoost  [ieee_legit],ieee_legit,38601,,,0.0034,,,,0.0034,0.0108,133,133,38601,0
-XGBoost  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9984,,,,0.9984,0.9979,3040,3040,3045,0
-XGBoost  [faker_ood_probe],faker_ood_probe,3000,,,0.002,,,,0.002,0.0122,6,6,3000,0
-LightGBM  [ieee_fraud],ieee_fraud,1354,,,0.6078,,,,0.6078,0.6141,823,823,1354,0
-LightGBM  [ieee_legit],ieee_legit,38601,,,0.007,,,,0.007,0.0425,270,270,38601,0
-LightGBM  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9987,,,,0.9987,0.998,3041,3041,3045,0
-LightGBM  [faker_ood_probe],faker_ood_probe,3000,,,1.0,,,,1.0,0.9419,3000,3000,3000,0
-SIRS  [ieee_fraud],ieee_fraud,1354,,,0.6359,,,,0.6359,0.6155,861,861,1354,0
-SIRS  [ieee_legit],ieee_legit,38601,,,0.0078,,,,0.0078,0.1479,301,301,38601,0
-SIRS  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9987,,,,0.9987,0.8698,3041,3041,3045,0
-SIRS (approx)  [faker_ood_probe],faker_ood_probe,3000,,,0.0,,,,0.0,0.0091,0,0,3000,0
+XGBoost  [ieee_fraud],ieee_fraud,1354,,,0.5753,,,,0.5753,0.5769,779,779,1354,0
+XGBoost  [ieee_legit],ieee_legit,38601,,,0.0047,,,,0.0047,0.0207,181,181,38601,0
+XGBoost  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9984,,,,0.9984,0.9981,3040,3040,3045,0
+XGBoost  [faker_ood_probe],faker_ood_probe,3000,,,0.1767,,,,0.1767,0.2541,530,530,3000,0
+LightGBM  [ieee_fraud],ieee_fraud,1354,,,0.5916,,,,0.5916,0.6012,801,801,1354,0
+LightGBM  [ieee_legit],ieee_legit,38601,,,0.0054,,,,0.0054,0.0302,208,208,38601,0
+LightGBM  [rule_based_synthetic],rule_based_synthetic,3045,,,0.998,,,,0.998,0.9977,3039,3039,3045,0
+LightGBM  [faker_ood_probe],faker_ood_probe,3000,,,0.9987,,,,0.9987,0.9354,2996,2996,3000,0
+SIRS  [ieee_fraud],ieee_fraud,1354,,,0.6182,,,,0.6182,0.5924,837,837,1354,0
+SIRS  [ieee_legit],ieee_legit,38601,,,0.0065,,,,0.0065,0.0917,250,250,38601,0
+SIRS  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9984,,,,0.9984,0.8833,3040,3040,3045,0
+SIRS (approx)  [faker_ood_probe],faker_ood_probe,3000,,,0.1257,,,,0.1257,0.2021,377,377,3000,0

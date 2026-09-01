@@ -1,15 +1,3 @@
-"""
-src/models/level2_ensemble.py — Level 2: XGBoost and LightGBM with Optuna tuning.
-
-Implements the 'current industry standard for tabular fraud detection' per the
-literature review §5.1 (Ghosh Dastidar et al. 2023; Almalki & Masud 2025).
-
-Key design decisions:
-  - Optuna-based Bayesian hyperparameter search (Almalki & Masud 2025)
-  - AUC-PR as the primary tuning objective (not AUC-ROC or accuracy)
-  - scale_pos_weight / is_unbalance for native imbalance handling
-  - Early stopping on validation AUC-PR
-"""
 
 import logging
 import pickle
@@ -35,12 +23,7 @@ def train_xgboost(
     class_weight: float          = 1.0,
     save: bool = True,
 ) -> Tuple[object, Dict]:
-    """
-    Train an XGBoost classifier.
-
-    Uses scale_pos_weight to handle class imbalance natively (cost-sensitive mode)
-    or trains on pre-resampled data (SMOTE mode) when class_weight ≈ 1.0.
-    """
+  
     import xgboost as xgb
     from evaluation.metrics import evaluate_model
 

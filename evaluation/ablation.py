@@ -1,21 +1,3 @@
-"""
-evaluation/ablation.py — Ablation study runner for the JFPD.4 pipeline.
-
-Systematically compares:
-  1. Imbalance strategies: SMOTE vs GANified-SMOTE vs cost-sensitive vs Gaussian noise
-  2. Feature group contribution: demographics vs +behavioural vs +device vs full
-  3. Model tier comparison: Level 1 vs Level 2 vs Level 3 vs SIRS composite
-  4. addr2 fairness ablation: with vs without addr2 (UK Equality Act 2010 proxy variable)
-
-Per lit review §7 and methodology §2: ablation results are tested for statistical
-significance using the Wilcoxon signed-rank test across cross-validation folds.
-
-The addr2 ablation (§4) quantifies the accuracy cost of removing the addr2 feature,
-which is flagged at Stage 4 as a nationality proxy under the UK Equality Act 2010.
-This supports the dissertation's regulatory-compliance trade-off discussion (Chapters
-4–7) without altering the primary pipeline, which retains addr2 throughout.
-"""
-
 import logging
 import time
 from pathlib import Path

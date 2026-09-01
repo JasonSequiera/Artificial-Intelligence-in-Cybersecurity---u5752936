@@ -9,51 +9,7 @@ import config as cfg
 logger = logging.getLogger("pipeline")
 
 def build_graph_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Constructs an identity graph using a star-topology for shared attributes
-    (same logic as the archived level3_gat.py) and computes NetworkX-based
-    topological features.
-
-    Graph construction (full dataset)
-    ------------------------------------
-    The graph itself — nodes and edges — is built from the full dataset.
-    Edges represent *shared attributes* (card / address / email / device),
-    not labels or split membership.  This mirrors real deployment: a new
-    applicant's shared attributes with existing accounts are genuinely
-    knowable at application time.
-
-    Training-only neighbourhood correction (val / test nodes)
-    ----------------------------------------------------------
-    To remove transductive leakage the following four features are computed
-    so that, for each val/test node, **only edges to training-set nodes are
-    counted**.  This makes the features mean "connectivity to the known /
-    training population", not "connectivity to everyone including other
-    held-out records":
-
-    * graph_degree
-        Counts only edges to training-set neighbours.
-    * graph_component_size
-        Counts only training-set nodes reachable in the same connected
-        component (i.e. the training-population size of the identity cluster).
-    * graph_clustering_coefficient
-        Fraction of training-set-neighbour pairs that are themselves
-        connected; val/test-to-val/test triangles are excluded.
-    * graph_fraud_neighbour_ratio
-        Uses training-set labels only; recomputed consistently against
-        this same training-only-neighbourhood definition for all nodes.
-
-    Training-node values are computed from the full graph without restriction,
-    which is legitimate: at fit time all training records are simultaneously
-    available by definition.
-
-    Diagnostic logging
-    ------------------
-    Mean / std of all four features are logged separately for train / val /
-    test, both BEFORE and AFTER the training-only correction, so the shift
-    caused by the fix is directly visible and documented in the pipeline log.
-
-    Returns the original dataframe with 6 new features appended.
-    """
+   
     n = len(df)
     logger.info("Building identity graph for topology features (%d records)...", n)
 

@@ -1,2 +1,2 @@
 auc_roc,auc_pr,accuracy,verdict
-0.9956,0.943,0.9809,STRONG ARTEFACT fingerprint detected (AUC-ROC ≥ 0.90). A linear model can trivially separate synthetic from legitimate records. The main model may be learning generator artefacts rather than genuine fraud behaviour. Document in §Threats to Validity.
+0.9965,0.9589,0.9844,STRONG ARTEFACT fingerprint detected (AUC-ROC ≥ 0.90). A linear model can trivially separate synthetic from legitimate records. The main model may be learning generator artefacts rather than genuine fraud behaviour. Document in §Threats to Validity.

@@ -1,18 +1,3 @@
-"""
-src/features/behavioural.py — Behavioural smoothness and velocity feature engineering.
-
-The central hypothesis of this dissertation (lit review §4.1) is that AI-generated
-synthetic identities exhibit 'manufactured normality' — artificially low variance
-in transaction amounts and timing. This module computes the statistical features
-needed to test that hypothesis empirically.
-
-Feature groups:
-  1. Transaction amount statistics (mean, std, CoV, entropy)
-  2. Inter-transaction timing (median gap, entropy, regularity score)
-  3. Velocity features (count in rolling windows)
-  4. Bust-out lifecycle signals (recency, escalation)
-  5. Smoothness score (composite, primary manufactured-normality signal)
-"""
 
 import logging
 from pathlib import Path
@@ -47,16 +32,7 @@ def _shannon_entropy(values: np.ndarray, bins: int = cfg.ENTROPY_BINS) -> float:
     return float(scipy_entropy(probs, base=2))
 
 def build_ieee_behavioural_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Build behavioural features from IEEE-CIS transaction data.
-
-    Key columns used:
-      TransactionAmt  — transaction amount in USD
-      TransactionDT   — seconds since reference (not a real timestamp)
-      C1–C14          — counting features (how many addresses, cards linked to email)
-      D1–D15          — time-delta features (days since last event)
-      V1–V339         — Vesta proprietary features (many relate to counting/timing)
-    """
+   
     feat = pd.DataFrame(index=df.index)
 
     # ── 1. Transaction Amount Features ──
@@ -193,19 +169,7 @@ def build_uci_behavioural_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def compute_smoothness_score(df: pd.DataFrame) -> pd.Series:
-    """
-    Compute a single composite smoothness score per record [0, 1].
 
-    Higher score → more 'manufactured normality' → higher synthetic identity risk.
-
-    Components (weighted average):
-      - Low CoV of transaction amounts
-      - Low entropy of transaction amounts
-      - Round-number transaction frequency
-      - Uniformity of time-of-day distribution
-
-    This is the key novel feature motivated by lit review §4.1 and §12 Gap 1.
-    """
     scores = pd.DataFrame(index=df.index)
 
     # Low transaction amount variance

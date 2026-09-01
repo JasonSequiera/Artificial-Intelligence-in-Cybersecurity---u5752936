@@ -1,0 +1,509 @@
+Below is the output of the run_pipeline.py an score_new_applicant.py from the latest run.
+
+
+
+
+
+& c:/Users/HP/AppData/Local/Python/pythoncore-3.14-64/python.exe "d:/Cybersecurity/Dissertation/Dissertation model v2.0/run_pipeline.py"
+ation/Dissertation model v2.0/run_pipeline.py"                                                                                                      2026-09-01 22:19:52,860 [INFO] pipeline — Global RNG seed set to 42
+2026-09-01 22:19:52,861 [INFO] pipeline — ======================================================================
+2026-09-01 22:19:52,861 [INFO] pipeline —   JFPD.4 — Unmasking Synthetic Identities
+2026-09-01 22:19:52,861 [INFO] pipeline —   MSc Cyber Security Engineering — WMG, University of Warwick
+2026-09-01 22:19:52,861 [INFO] pipeline —   Jason Sequeira — 5752936
+2026-09-01 22:19:52,861 [INFO] pipeline — ======================================================================
+2026-09-01 22:19:52,862 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 1 — LOADING DATASETS
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:19:52,867 [INFO] pipeline — Loading cached IEEE-CIS data from D:\Cybersecurity\Dissertation\Dissertation model v2.0\data\processed\iee
+e_processed.parquet                                                                                                                                 2026-09-01 22:19:52,867 [INFO] src.data.loader — Loading processed data from D:\Cybersecurity\Dissertation\Dissertation model v2.0\data\processed\ie
+ee_processed.parquet                                                                                                                                
+────────────────────────────────────────────────────────────
+Dataset: IEEE-CIS
+  Shape   : 200,000 rows × 435 columns
+  Fraud   : 6,998 (3.499%)
+  Dtypes  : {dtype('float32'): 368, dtype('O'): 32, dtype('float64'): 31, dtype('int64'): 4}
+  Missing : 39,105,242 total NaN values
+────────────────────────────────────────────────────────────
+
+2026-09-01 22:19:53,390 [INFO] pipeline — ⏱  Stage 1 took 0.5 seconds
+2026-09-01 22:19:53,391 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 2 — SYNTHETIC IDENTITY GENERATION
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:19:53,639 [INFO] pipeline — Loading cached rule-based synthetic data from D:\Cybersecurity\Dissertation\Dissertation model v2.0\data\s
+ynthetic\synthetic_train_rulebased.parquet                                                                                                          2026-09-01 22:19:53,676 [INFO] pipeline — Training synthetic pool: 15000 rule-based records (all is_fraud=1)
+2026-09-01 22:19:53,676 [INFO] src.data.synthetic_gen — Loading cached OOD Faker probe from D:\Cybersecurity\Dissertation\Dissertation model v2.0\da
+ta\synthetic\synthetic_ood_faker.parquet                                                                                                            2026-09-01 22:19:53,682 [INFO] pipeline — OOD Faker probe: 3000 records (generator-disjoint, never in training)
+2026-09-01 22:19:53,682 [INFO] pipeline — ⏱  Stage 2 took 0.3 seconds
+2026-09-01 22:19:53,682 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 3 — FEATURE ENGINEERING
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:19:54,250 [INFO] pipeline — Combined dataset: 215000 rows | fraud rate: 10.232%
+2026-09-01 22:19:54,251 [INFO] pipeline — Building demographic coherence features...
+2026-09-01 22:19:55,128 [INFO] pipeline — Building behavioural smoothness features...
+2026-09-01 22:19:56,060 [INFO] pipeline — Building device/network footprint features...
+2026-09-01 22:20:05,473 [INFO] pipeline — Building graph-topology features (NetworkX)...
+2026-09-01 22:20:05,473 [INFO] pipeline — Building identity graph for topology features (215000 records)...
+2026-09-01 22:20:06,674 [WARNING] pipeline — Skipped 10 oversized attribute groups (234434 records) exceeding max_group_size=10750 — treated as unin
+formative/near-ubiquitous.                                                                                                                          2026-09-01 22:20:06,736 [INFO] pipeline — NetworkX Graph built: 215000 nodes, 394358 edges
+2026-09-01 22:21:43,234 [INFO] pipeline — ─── Graph feature diagnostics  [BEFORE training-only correction] ───
+2026-09-01 22:21:43,240 [INFO] pipeline — [BEFORE]  graph_degree                          |  train(n=139750): mean=3.6305  std=70.1569  |  val(n=322
+50): mean=3.6932  std=64.4752  |  test(n=43000): mean=3.7732  std=74.1980                                                                           2026-09-01 22:21:43,244 [INFO] pipeline — [BEFORE]  graph_component_size                  |  train(n=139750): mean=210837.4869  std=20923.5029  |  v
+al(n=32250): mean=211045.6967  std=19856.6104  |  test(n=43000): mean=210735.4162  std=21426.3771                                                   2026-09-01 22:21:43,249 [INFO] pipeline — [BEFORE]  graph_clustering_coefficient          |  train(n=139750): mean=0.1781  std=0.3666  |  val(n=3225
+0): mean=0.1786  std=0.3676  |  test(n=43000): mean=0.1779  std=0.3661                                                                              2026-09-01 22:21:43,255 [INFO] pipeline — [BEFORE]  graph_fraud_neighbour_ratio           |  train(n=139750): mean=0.0984  std=0.2353  |  val(n=3225
+0): mean=0.1004  std=0.2371  |  test(n=43000): mean=0.0996  std=0.2362                                                                              2026-09-01 22:21:51,234 [INFO] pipeline — Structural leakage correction applied: val/test node features recomputed using training-set neighbours onl
+y (degree/component_size/clustering).                                                                                                               2026-09-01 22:21:51,628 [INFO] pipeline — ─── Graph feature diagnostics  [AFTER  training-only correction] ───
+2026-09-01 22:21:51,632 [INFO] pipeline — [AFTER]  graph_degree                          |  train(n=139750): mean=3.6305  std=70.1569  |  val(n=3225
+0): mean=2.3718  std=42.2221  |  test(n=43000): mean=2.4242  std=48.0565                                                                            2026-09-01 22:21:51,636 [INFO] pipeline — [AFTER]  graph_component_size                  |  train(n=139750): mean=210837.4869  std=20923.5029  |  va
+l(n=32250): mean=137172.6596  std=12906.1934  |  test(n=43000): mean=136970.9873  std=13926.4886                                                    2026-09-01 22:21:51,640 [INFO] pipeline — [AFTER]  graph_clustering_coefficient          |  train(n=139750): mean=0.1781  std=0.3666  |  val(n=32250
+): mean=0.0779  std=0.2602  |  test(n=43000): mean=0.0836  std=0.2687                                                                               2026-09-01 22:21:51,646 [INFO] pipeline — [AFTER]  graph_fraud_neighbour_ratio           |  train(n=139750): mean=0.0996  std=0.2645  |  val(n=32250
+): mean=0.1029  std=0.2689  |  test(n=43000): mean=0.1022  std=0.2678                                                                               2026-09-01 22:21:52,338 [INFO] pipeline — graph_degree                          min=0.0000  max=11828.0000  mean=3.2004  std=62.6813  nunique=362
+2026-09-01 22:21:52,343 [INFO] pipeline — graph_degree_log                      min=0.0000  max=9.3783  mean=0.9675  std=0.4805  nunique=362
+2026-09-01 22:21:52,347 [INFO] pipeline — graph_component_size                  min=0.0000  max=212914.0000  mean=185014.4629  std=39833.9943  nuniq
+ue=28                                                                                                                                               2026-09-01 22:21:52,354 [INFO] pipeline — graph_component_size_log              min=0.0000  max=12.2686  mean=12.0146  std=1.0667  nunique=28       
+2026-09-01 22:21:52,362 [INFO] pipeline — graph_clustering_coefficient          min=0.0000  max=1.0000  mean=0.1442  std=0.3377  nunique=812
+2026-09-01 22:21:52,370 [INFO] pipeline — graph_fraud_neighbour_ratio           min=0.0000  max=1.0000  mean=0.1006  std=0.2659  nunique=508        
+2026-09-01 22:21:52,370 [INFO] pipeline — Added 6 graph topology features.
+2026-09-01 22:21:52,454 [INFO] pipeline — Feature engineering complete: 515 columns | 0 duplicates removed
+2026-09-01 22:21:52,454 [INFO] pipeline — ⏱  Stage 3 took 118.8 seconds
+2026-09-01 22:21:52,529 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 4 — DATA PREPARATION & TRAIN/VAL/TEST SPLIT
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:21:54,742 [INFO] pipeline — Feature matrix: 215000 rows × 510 columns
+2026-09-01 22:21:54,743 [INFO] pipeline — Class distribution: fraud=21998 (10.232%)
+2026-09-01 22:21:54,750 [INFO] pipeline — Source breakdown:
+ieee_legit              193002
+rule_based_synthetic     15000
+ieee_fraud                6998
+2026-09-01 22:21:54,768 [WARNING] evaluation.metrics — Proxy compliance check: 3 potential proxy features detected!
+            feature  proxy_flag shap_importance                               action_required
+0             addr2        True            None  REVIEW — potential protected-attribute proxy
+1     card_age_days        True            None  REVIEW — potential protected-attribute proxy
+2  card_age_missing        True            None  REVIEW — potential protected-attribute proxy
+2026-09-01 22:21:55,435 [INFO] pipeline — Train: 139750 | Val: 32250 | Test: 43000
+2026-09-01 22:21:55,437 [INFO] pipeline — Test-set source breakdown:
+ieee_legit              38601
+rule_based_synthetic     3045
+ieee_fraud               1354
+2026-09-01 22:21:55,438 [INFO] pipeline — Feature-engineering OOD Faker probe (3000 records)...
+2026-09-01 22:21:55,465 [WARNING] src.features.demographic — Unknown dataset source 'faker_ood_probe'; returning empty features
+2026-09-01 22:21:55,469 [INFO] pipeline — Building identity graph for topology features (3000 records)...
+2026-09-01 22:21:55,471 [INFO] pipeline — NetworkX Graph built: 3000 nodes, 0 edges
+2026-09-01 22:21:55,485 [INFO] pipeline — ─── Graph feature diagnostics  [BEFORE training-only correction] ───
+2026-09-01 22:21:55,485 [INFO] pipeline — [BEFORE]  graph_degree                          |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): 
+mean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                    2026-09-01 22:21:55,486 [INFO] pipeline — [BEFORE]  graph_component_size                  |  train(n=1950): mean=1.0000  std=0.0000  |  val(n=450): 
+mean=1.0000  std=0.0000  |  test(n=600): mean=1.0000  std=0.0000                                                                                    2026-09-01 22:21:55,486 [INFO] pipeline — [BEFORE]  graph_clustering_coefficient          |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): 
+mean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                    2026-09-01 22:21:55,486 [INFO] pipeline — [BEFORE]  graph_fraud_neighbour_ratio           |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): 
+mean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                    2026-09-01 22:21:55,491 [INFO] pipeline — Structural leakage correction applied: val/test node features recomputed using training-set neighbours onl
+y (degree/component_size/clustering).                                                                                                               2026-09-01 22:21:55,492 [INFO] pipeline — ─── Graph feature diagnostics  [AFTER  training-only correction] ───
+2026-09-01 22:21:55,492 [INFO] pipeline — [AFTER]  graph_degree                          |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): m
+ean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                     2026-09-01 22:21:55,492 [INFO] pipeline — [AFTER]  graph_component_size                  |  train(n=1950): mean=1.0000  std=0.0000  |  val(n=450): m
+ean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                     2026-09-01 22:21:55,493 [INFO] pipeline — [AFTER]  graph_clustering_coefficient          |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): m
+ean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                     2026-09-01 22:21:55,493 [INFO] pipeline — [AFTER]  graph_fraud_neighbour_ratio           |  train(n=1950): mean=0.0000  std=0.0000  |  val(n=450): m
+ean=0.0000  std=0.0000  |  test(n=600): mean=0.0000  std=0.0000                                                                                     2026-09-01 22:21:55,495 [INFO] pipeline — graph_degree                          min=0.0000  max=0.0000  mean=0.0000  std=0.0000  nunique=1
+2026-09-01 22:21:55,495 [INFO] pipeline — graph_degree_log                      min=0.0000  max=0.0000  mean=0.0000  std=0.0000  nunique=1
+2026-09-01 22:21:55,496 [INFO] pipeline — graph_component_size                  min=0.0000  max=1.0000  mean=0.6500  std=0.4770  nunique=2
+2026-09-01 22:21:55,496 [INFO] pipeline — graph_component_size_log              min=0.0000  max=0.6931  mean=0.4505  std=0.3307  nunique=2
+2026-09-01 22:21:55,497 [INFO] pipeline — graph_clustering_coefficient          min=0.0000  max=0.0000  mean=0.0000  std=0.0000  nunique=1
+2026-09-01 22:21:55,497 [INFO] pipeline — graph_fraud_neighbour_ratio           min=0.0000  max=0.0000  mean=0.0000  std=0.0000  nunique=1
+2026-09-01 22:21:55,497 [INFO] pipeline — Added 6 graph topology features.
+2026-09-01 22:21:55,507 [INFO] pipeline — OOD feature matrix ready: 3000 rows × 510 columns
+2026-09-01 22:21:58,642 [INFO] pipeline — Saved full encoded dataset to D:\Cybersecurity\Dissertation\Dissertation model v2.0\data\processed\full_da
+taset.parquet                                                                                                                                       2026-09-01 22:21:58,643 [INFO] pipeline — Saved feat_cols (510 columns) to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\models\feat
+_cols.json                                                                                                                                          2026-09-01 22:21:58,643 [INFO] pipeline — ⏱  Stage 4 took 6.1 seconds
+2026-09-01 22:21:58,667 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 5 — IMBALANCE HANDLING
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:21:58,681 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'cost_sensitive'
+2026-09-01 22:21:58,682 [INFO] src.imbalance.smote_strategy — Cost-sensitive weight: 8.77 (neg=125451, pos=14299)
+2026-09-01 22:21:58,682 [INFO] src.imbalance.smote_strategy — Using cost-sensitive strategy (no resampling). Weight = 8.77
+2026-09-01 22:21:58,682 [INFO] pipeline — Post-resampling: 139750 rows | fraud rate: 10.23%
+2026-09-01 22:21:58,682 [INFO] pipeline — ⏱  Stage 5 took 0.0 seconds
+2026-09-01 22:21:58,683 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 6 — LEVEL 1: LOGISTIC REGRESSION + RANDOM FOREST
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:21:58,870 [INFO] src.models.level1_baselines — Training Logistic Regression...
+C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1135: FutureWarning: 'penalty' was deprecate
+d in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', and C=np.inf instead of penalty=None.                                        warnings.warn(
+2026-09-01 22:22:17,401 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: LogisticRegression
+  AUC-PR=0.8842 | F1=0.8342 | Recall=0.7900 | MCC=0.8181 | Precision=0.8837 | AUC-ROC=0.9551
+  Detected 2607/3300 fraud cases | 343 false alerts
+2026-09-01 22:22:17,403 [INFO] src.models.level1_baselines — Saved LogisticRegression to D:\Cybersecurity\Dissertation\Dissertation model v2.0\resul
+ts\models\level1_lr.pkl                                                                                                                             2026-09-01 22:22:17,403 [INFO] src.models.level1_baselines — Training Random Forest (n_estimators=300)...
+2026-09-01 22:22:34,205 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: RandomForest
+  AUC-PR=0.9203 | F1=0.8836 | Recall=0.8209 | MCC=0.8745 | Precision=0.9566 | AUC-ROC=0.9701
+  Detected 2709/3300 fraud cases | 123 false alerts
+2026-09-01 22:22:34,256 [INFO] src.models.level1_baselines — Saved RandomForest to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\mod
+els\level1_rf.pkl                                                                                                                                   2026-09-01 22:22:34,256 [INFO] pipeline — ⏱  Stage 6 took 35.6 seconds
+2026-09-01 22:22:34,256 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 7 — LEVEL 2: XGBOOST + LIGHTGBM + ISOLATIONFOREST + AUTOENCODER
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:22:34,336 [INFO] src.models.level2_ensemble — Training XGBoost (scale_pos_weight=8.77)...
+2026-09-01 22:22:55,708 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: XGBoost
+  AUC-PR=0.9392 | F1=0.9063 | Recall=0.8648 | MCC=0.8975 | Precision=0.9520 | AUC-ROC=0.9762
+  Detected 2854/3300 fraud cases | 144 false alerts
+2026-09-01 22:22:55,716 [INFO] src.models.level2_ensemble — Saved XGBoost to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\models\le
+vel2_xgb.pkl                                                                                                                                        2026-09-01 22:22:55,879 [INFO] src.models.level2_ensemble — Training LightGBM (scale_pos_weight=8.77)...
+2026-09-01 22:23:11,565 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: LightGBM
+  AUC-PR=0.9444 | F1=0.9063 | Recall=0.8679 | MCC=0.8973 | Precision=0.9483 | AUC-ROC=0.9789
+  Detected 2864/3300 fraud cases | 156 false alerts
+2026-09-01 22:23:11,609 [INFO] src.models.level2_ensemble — Saved LightGBM to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\models\l
+evel2_lgb.pkl                                                                                                                                       2026-09-01 22:23:11,614 [INFO] src.models.level2_anomaly — IF contamination estimated from labels: 0.1023
+2026-09-01 22:23:11,614 [INFO] src.models.level2_anomaly — Training Isolation Forest (contamination=0.1023)...
+2026-09-01 22:23:16,432 [INFO] src.models.level2_anomaly — IF training metrics: {'model': 'IsolationForest', 'aucpr': 0.2117, 'f1': 0.2197}
+2026-09-01 22:23:16,439 [INFO] src.models.level2_anomaly — Saved IsolationForest to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\mo
+dels\level2_iso.pkl                                                                                                                                 2026-09-01 22:23:16,784 [INFO] src.models.level2_anomaly — Training autoencoder on 125451 legitimate samples...
+2026-09-01 22:23:17,454 [INFO] src.models.level2_anomaly — Training Autoencoder on 125451 legitimate samples (50 epochs)...
+2026-09-01 22:25:08,093 [INFO] src.models.level2_anomaly — Autoencoder threshold set to 0.388219 (p95 of legit errors)
+2026-09-01 22:25:08,534 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: Autoencoder
+  AUC-PR=0.6430 | F1=0.6816 | Recall=0.7755 | MCC=0.6464 | Precision=0.6080 | AUC-ROC=0.9137
+  Detected 2559/3300 fraud cases | 1650 false alerts
+2026-09-01 22:25:08,544 [INFO] src.models.level2_anomaly — Saved Autoencoder to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\models
+\level2_autoencoder.pt                                                                                                                              2026-09-01 22:25:08,560 [INFO] pipeline — ⏱  Stage 7 took 154.3 seconds
+2026-09-01 22:25:08,560 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 9 — SIRS COMPOSITE SCORING
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:25:09,719 [INFO] pipeline — coherence_score  (normalised): min=0.2197  max=0.9992  mean=0.8518  std=0.1154
+2026-09-01 22:25:09,720 [INFO] pipeline — smoothness_score (normalised): min=0.0000  max=1.0000  mean=0.6470  std=0.1451
+2026-09-01 22:25:09,720 [INFO] src.models.sirs — SIRS initialised with weights: {'ensemble_score': 0.4, 'anomaly_score': 0.3, 'coherence_score': 0.2
+, 'smoothness_score': 0.1}                                                                                                                          2026-09-01 22:25:09,720 [INFO] pipeline — Calibrating SIRS weights...
+Best trial: 45. Best value: 0.939093: 100%|████████████████████████████████████████████████████████████████████████| 50/50 [00:00<00:00, 79.43it/s]
+2026-09-01 22:25:10,508 [INFO] src.models.sirs — SIRS calibrated. Best AUC-PR=0.9391 | Weights={'ensemble_score': 0.7952061127596394, 'anomaly_score
+': 0.1486233514195696, 'coherence_score': 0.055358451785101674, 'smoothness_score': 0.0008120840356895037}                                          2026-09-01 22:25:10,555 [INFO] evaluation.metrics — 
+────────────────────────────────────────────────────────────
+  Model: SIRS Composite
+  AUC-PR=0.9391 | F1=0.9095 | Recall=0.8813 | MCC=0.9001 | Precision=0.9394 | AUC-ROC=0.9783
+  Detected 3877/4399 fraud cases | 250 false alerts
+2026-09-01 22:25:11,070 [INFO] pipeline — SIRS Dashboard:
+           count  mean_sirs  max_sirs  mean_ensemble  mean_anomaly  mean_coherence  mean_smooth
+risk_tier
+CRITICAL    3553     0.8881    0.9788         0.9985        0.4131          0.5811       0.6177
+HIGH         267     0.7917    0.8498         0.8943        0.2264          0.8384       0.6187
+LOW         1057     0.3410    0.4997         0.3374        0.1620          0.8699       0.6388
+MEDIUM       307     0.5925    0.6994         0.6489        0.1890          0.8641       0.6330
+MINIMAL    37816     0.0826    0.2499         0.0242        0.0960          0.8768       0.6502
+2026-09-01 22:25:11,074 [INFO] pipeline — ⏱  Stage 9 took 2.5 seconds
+2026-09-01 22:25:11,074 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 10 — SHAP EXPLAINABILITY
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:25:11,498 [INFO] src.explainability.shap_analysis — Running SHAP for LR...
+2026-09-01 22:25:11,543 [ERROR] src.explainability.shap_analysis — SHAP failed for LR: Numba needs NumPy 2.4 or less. Got NumPy 2.5.
+2026-09-01 22:25:11,543 [INFO] src.explainability.shap_analysis — Running SHAP for RF...
+2026-09-01 22:25:11,548 [ERROR] src.explainability.shap_analysis — SHAP failed for RF: Numba needs NumPy 2.4 or less. Got NumPy 2.5.
+2026-09-01 22:25:11,548 [INFO] src.explainability.shap_analysis — Running SHAP for XGBoost...
+2026-09-01 22:25:11,553 [ERROR] src.explainability.shap_analysis — SHAP failed for XGBoost: Numba needs NumPy 2.4 or less. Got NumPy 2.5.
+2026-09-01 22:25:11,553 [INFO] src.explainability.shap_analysis — Running SHAP for LightGBM...
+2026-09-01 22:25:11,560 [ERROR] src.explainability.shap_analysis — SHAP failed for LightGBM: Numba needs NumPy 2.4 or less. Got NumPy 2.5.
+2026-09-01 22:25:11,560 [INFO] pipeline — ⏱  Stage 10 took 0.5 seconds
+2026-09-01 22:25:11,560 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 11 — ABLATION STUDY
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:25:11,570 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 11A — IMBALANCE STRATEGY ABLATION
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:25:11,570 [INFO] evaluation.ablation — Ablation — imbalance strategy: smote
+2026-09-01 22:25:11,694 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'smote'
+2026-09-01 22:25:12,147 [INFO] src.imbalance.smote_strategy — Applying SMOTE (k=5, minority class count=9532)...
+2026-09-01 22:25:15,547 [INFO] src.imbalance.smote_strategy — After SMOTE: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:25:41,598 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'smote'
+2026-09-01 22:25:41,599 [INFO] src.imbalance.smote_strategy — Applying SMOTE (k=5, minority class count=9533)...
+2026-09-01 22:25:43,406 [INFO] src.imbalance.smote_strategy — After SMOTE: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:26:09,069 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'smote'
+2026-09-01 22:26:09,070 [INFO] src.imbalance.smote_strategy — Applying SMOTE (k=5, minority class count=9533)...
+2026-09-01 22:26:10,735 [INFO] src.imbalance.smote_strategy — After SMOTE: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:26:36,566 [INFO] evaluation.ablation — Ablation — imbalance strategy: cost_sensitive
+2026-09-01 22:26:36,707 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'cost_sensitive'
+2026-09-01 22:26:36,708 [INFO] src.imbalance.smote_strategy — Cost-sensitive weight: 8.77 (neg=83634, pos=9532)
+2026-09-01 22:26:36,708 [INFO] src.imbalance.smote_strategy — Using cost-sensitive strategy (no resampling). Weight = 8.77
+2026-09-01 22:26:43,574 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'cost_sensitive'
+2026-09-01 22:26:43,575 [INFO] src.imbalance.smote_strategy — Cost-sensitive weight: 8.77 (neg=83634, pos=9533)
+2026-09-01 22:26:43,575 [INFO] src.imbalance.smote_strategy — Using cost-sensitive strategy (no resampling). Weight = 8.77
+2026-09-01 22:26:50,389 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'cost_sensitive'
+2026-09-01 22:26:50,390 [INFO] src.imbalance.smote_strategy — Cost-sensitive weight: 8.77 (neg=83634, pos=9533)
+2026-09-01 22:26:50,390 [INFO] src.imbalance.smote_strategy — Using cost-sensitive strategy (no resampling). Weight = 8.77
+2026-09-01 22:26:57,088 [INFO] evaluation.ablation — Ablation — imbalance strategy: gaussian_noise
+2026-09-01 22:26:57,214 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'gaussian_noise'
+2026-09-01 22:26:58,586 [INFO] src.imbalance.smote_strategy — After Gaussian noise: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:27:27,640 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'gaussian_noise'
+2026-09-01 22:27:29,106 [INFO] src.imbalance.smote_strategy — After Gaussian noise: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:27:57,576 [INFO] src.imbalance.smote_strategy — Applying imbalance strategy: 'gaussian_noise'
+2026-09-01 22:27:59,013 [INFO] src.imbalance.smote_strategy — After Gaussian noise: 167268 rows (fraud rate: 50.00%)
+2026-09-01 22:28:27,306 [INFO] evaluation.ablation — Imbalance ablation results:
+         strategy  aucpr_mean  aucpr_std  f1_mean  f1_std  mcc_mean
+1  cost_sensitive      0.9293     0.0012   0.8938  0.0002    0.8839
+0           smote      0.9262     0.0043   0.8830  0.0086    0.8726
+2  gaussian_noise      0.9259     0.0029   0.8787  0.0126    0.8661
+2026-09-01 22:28:27,307 [INFO] evaluation.metrics — Wilcoxon: cost_sensitive vs smote | stat=5.0000, p=0.250000 | significant=False
+2026-09-01 22:28:27,366 [INFO] pipeline — Imbalance ablation:
+         strategy  aucpr_mean  aucpr_std  f1_mean  f1_std  mcc_mean
+1  cost_sensitive      0.9293     0.0012   0.8938  0.0002    0.8839
+0           smote      0.9262     0.0043   0.8830  0.0086    0.8726
+2  gaussian_noise      0.9259     0.0029   0.8787  0.0126    0.8661
+2026-09-01 22:28:27,366 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 11B — ADDR2 FAIRNESS ABLATION (UK EQUALITY ACT 2010)
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:28:27,366 [INFO] evaluation.ablation — addr2 ablation: detected 1 addr2-related column(s): ['addr2']
+2026-09-01 22:28:27,367 [INFO] evaluation.ablation — addr2 ablation — feature counts: with=510  |  without=509
+2026-09-01 22:28:27,478 [INFO] evaluation.ablation — addr2 ablation — column count sanity check PASSED: 510 (with) → 509 (without), delta=1
+2026-09-01 22:28:27,478 [INFO] evaluation.ablation — addr2 ablation — training baseline (with addr2)...
+2026-09-01 22:28:41,532 [INFO] evaluation.ablation — addr2 ablation — XGBoost with_addr2: AUC-PR=0.9426 | F1=0.9094 | Recall=0.8682 | MCC=0.9009 | n
+_features=510                                                                                                                                       C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is d
+eprecated, use 'eval_X' and 'eval_y' instead.                                                                                                         eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+2026-09-01 22:28:56,079 [INFO] evaluation.ablation — addr2 ablation — LightGBM with_addr2: AUC-PR=0.9472 | F1=0.9092 | Recall=0.8729 | MCC=0.9003 | 
+n_features=510                                                                                                                                      2026-09-01 22:28:56,079 [INFO] evaluation.ablation — addr2 ablation — training reduced (without addr2)...
+2026-09-01 22:29:06,675 [INFO] evaluation.ablation — addr2 ablation — XGBoost without_addr2: AUC-PR=0.9408 | F1=0.9017 | Recall=0.8754 | MCC=0.8913 
+| n_features=509                                                                                                                                    C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is d
+eprecated, use 'eval_X' and 'eval_y' instead.                                                                                                         eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+2026-09-01 22:29:22,479 [INFO] evaluation.ablation — addr2 ablation — LightGBM without_addr2: AUC-PR=0.9485 | F1=0.9129 | Recall=0.8768 | MCC=0.9044
+ | n_features=509                                                                                                                                   2026-09-01 22:29:24,618 [INFO] src.models.sirs — SIRS initialised with weights: {'ensemble_score': 0.4, 'anomaly_score': 0.3, 'coherence_score': 0.2
+, 'smoothness_score': 0.1}                                                                                                                          Best trial: 23. Best value: 0.934826: 100%|████████████████████████████████████████████████████████████████████████| 30/30 [00:00<00:00, 93.23it/s]
+2026-09-01 22:29:24,942 [INFO] src.models.sirs — SIRS calibrated. Best AUC-PR=0.9348 | Weights={'ensemble_score': 0.6591686870785106, 'anomaly_score
+': 0.2829620289619837, 'coherence_score': 0.0013238362090881005, 'smoothness_score': 0.0565454477504176}                                            2026-09-01 22:29:24,993 [INFO] evaluation.ablation — addr2 ablation — SIRS with_addr2: AUC-PR=0.9333 | weights={'ensemble_score': 0.6591686870785106
+, 'anomaly_score': 0.2829620289619837, 'coherence_score': 0.0013238362090881005, 'smoothness_score': 0.0565454477504176}                            2026-09-01 22:29:26,382 [INFO] src.models.sirs — SIRS initialised with weights: {'ensemble_score': 0.4, 'anomaly_score': 0.3, 'coherence_score': 0.2
+, 'smoothness_score': 0.1}                                                                                                                          Best trial: 23. Best value: 0.934997: 100%|████████████████████████████████████████████████████████████████████████| 30/30 [00:00<00:00, 91.49it/s]
+2026-09-01 22:29:26,712 [INFO] src.models.sirs — SIRS calibrated. Best AUC-PR=0.9350 | Weights={'ensemble_score': 0.6591686870785106, 'anomaly_score
+': 0.2829620289619837, 'coherence_score': 0.0013238362090881005, 'smoothness_score': 0.0565454477504176}                                            2026-09-01 22:29:26,762 [INFO] evaluation.ablation — addr2 ablation — SIRS without_addr2: AUC-PR=0.9327 | weights={'ensemble_score': 0.6591686870785
+106, 'anomaly_score': 0.2829620289619837, 'coherence_score': 0.0013238362090881005, 'smoothness_score': 0.0565454477504176}                         2026-09-01 22:29:26,767 [INFO] evaluation.ablation — addr2 fairness ablation results:
+              model_name     condition  aucpr     f1  recall    mcc  precision  roc_auc  n_features  aucpr_drop_pp
+    XGBoost (with_addr2)    with_addr2 0.9426 0.9094  0.8682 0.9009     0.9547   0.9765         510            NaN
+   LightGBM (with_addr2)    with_addr2 0.9472 0.9092  0.8729 0.9003     0.9486   0.9788         510            NaN
+ XGBoost (without_addr2) without_addr2 0.9408 0.9017  0.8754 0.8913     0.9295   0.9767         509           0.18
+LightGBM (without_addr2) without_addr2 0.9485 0.9129  0.8768 0.9044     0.9521   0.9793         509          -0.13
+       SIRS (with_addr2)    with_addr2 0.9333 0.9119  0.8711 0.9037     0.9568   0.9743         510            NaN
+    SIRS (without_addr2) without_addr2 0.9327 0.9107  0.8757 0.9019     0.9488   0.9756         509           0.06
+2026-09-01 22:29:26,769 [INFO] evaluation.ablation — addr2 ablation results saved to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\r
+eports\addr2_ablation.csv                                                                                                                           2026-09-01 22:29:26,802 [INFO] pipeline — addr2 fairness ablation:
+                 model_name      condition   aucpr      f1  recall     mcc  precision  roc_auc  n_features  aucpr_drop_pp
+0      XGBoost (with_addr2)     with_addr2  0.9426  0.9094  0.8682  0.9009     0.9547   0.9765         510            NaN
+1     LightGBM (with_addr2)     with_addr2  0.9472  0.9092  0.8729  0.9003     0.9486   0.9788         510            NaN
+2   XGBoost (without_addr2)  without_addr2  0.9408  0.9017  0.8754  0.8913     0.9295   0.9767         509           0.18
+3  LightGBM (without_addr2)  without_addr2  0.9485  0.9129  0.8768  0.9044     0.9521   0.9793         509          -0.13
+4         SIRS (with_addr2)     with_addr2  0.9333  0.9119  0.8711  0.9037     0.9568   0.9743         510            NaN
+5      SIRS (without_addr2)  without_addr2  0.9327  0.9107  0.8757  0.9019     0.9488   0.9756         509           0.06
+2026-09-01 22:29:26,803 [INFO] pipeline — ⏱  Stage 11 took 255.2 seconds
+2026-09-01 22:29:26,803 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 12 — FINAL RESULTS REPORT
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:29:26,807 [INFO] evaluation.metrics — Metrics saved to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\reports\final_mod
+el_comparison.csv                                                                                                                                   2026-09-01 22:29:26,810 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  FINAL MODEL COMPARISON
+══════════════════════════════════════════════════════════════════════
+           model_name   aucpr      f1  recall     mcc  precision  roc_auc  n_fraud_detected  n_fraud_total  n_false_alerts
+0            LightGBM  0.9444  0.9063  0.8679  0.8973     0.9483   0.9789            2864.0         3300.0           156.0
+1             XGBoost  0.9392  0.9063  0.8648  0.8975     0.9520   0.9762            2854.0         3300.0           144.0
+2      SIRS Composite  0.9391  0.9095  0.8813  0.9001     0.9394   0.9783            3877.0         4399.0           250.0
+3        RandomForest  0.9203  0.8836  0.8209  0.8745     0.9566   0.9701            2709.0         3300.0           123.0
+4  LogisticRegression  0.8842  0.8342  0.7900  0.8181     0.8837   0.9551            2607.0         3300.0           343.0
+5         Autoencoder  0.6430  0.6816  0.7755  0.6464     0.6080   0.9137            2559.0         3300.0          1650.0
+6           IsoForest  0.2117  0.2197     NaN     NaN        NaN      NaN               NaN            NaN             NaN
+
+══════════════════════════════════════════════════════════════════════
+PIPELINE COMPLETE
+Results saved to: D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\reports
+SHAP plots saved to: D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\plots\shap
+SIRS audit reports: D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\reports
+══════════════════════════════════════════════════════════════════════
+
+2026-09-01 22:29:26,811 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  STAGE 12B — DISAGGREGATED EVALUATION (GENERATOR-DISJOINT, 3 MODELS)
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:29:26,952 [INFO] evaluation.metrics — ─── Disaggregated evaluation (XGBoost) — 3 cohorts: ['ieee_fraud', 'ieee_legit', 'rule_based_syn
+thetic'] ───                                                                                                                                        2026-09-01 22:29:26,954 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: XGBoost  [ieee_fraud]
+  Fraud-only cohort (n=1354) — AUC-PR not applicable.
+  Detection rate=0.5753 | Mean score=0.5769 | Flagged 779/1354
+2026-09-01 22:29:26,956 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: XGBoost  [ieee_legit]
+  Fraud-only cohort (n=38601) — AUC-PR not applicable.
+  Detection rate=0.0047 | Mean score=0.0207 | Flagged 181/38601
+2026-09-01 22:29:26,957 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: XGBoost  [rule_based_synthetic]
+  Fraud-only cohort (n=3045) — AUC-PR not applicable.
+  Detection rate=0.9984 | Mean score=0.9981 | Flagged 3040/3045
+2026-09-01 22:29:26,958 [INFO] evaluation.metrics — ─── Disaggregated evaluation (XGBoost) — 1 cohorts: [np.str_('faker_ood_probe')] ───
+2026-09-01 22:29:26,959 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: XGBoost  [faker_ood_probe]
+  Fraud-only cohort (n=3000) — AUC-PR not applicable.
+  Detection rate=0.1767 | Mean score=0.2541 | Flagged 530/3000
+2026-09-01 22:29:27,219 [INFO] evaluation.metrics — ─── Disaggregated evaluation (LightGBM) — 3 cohorts: ['ieee_fraud', 'ieee_legit', 'rule_based_sy
+nthetic'] ───                                                                                                                                       2026-09-01 22:29:27,220 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: LightGBM  [ieee_fraud]
+  Fraud-only cohort (n=1354) — AUC-PR not applicable.
+  Detection rate=0.5916 | Mean score=0.6012 | Flagged 801/1354
+2026-09-01 22:29:27,222 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: LightGBM  [ieee_legit]
+  Fraud-only cohort (n=38601) — AUC-PR not applicable.
+  Detection rate=0.0054 | Mean score=0.0302 | Flagged 208/38601
+2026-09-01 22:29:27,223 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: LightGBM  [rule_based_synthetic]
+  Fraud-only cohort (n=3045) — AUC-PR not applicable.
+  Detection rate=0.9980 | Mean score=0.9977 | Flagged 3039/3045
+2026-09-01 22:29:27,224 [INFO] evaluation.metrics — ─── Disaggregated evaluation (LightGBM) — 1 cohorts: [np.str_('faker_ood_probe')] ───
+2026-09-01 22:29:27,225 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: LightGBM  [faker_ood_probe]
+  Fraud-only cohort (n=3000) — AUC-PR not applicable.
+  Detection rate=0.9987 | Mean score=0.9354 | Flagged 2996/3000
+2026-09-01 22:29:27,226 [INFO] evaluation.metrics — ─── Disaggregated evaluation (SIRS) — 3 cohorts: ['ieee_fraud', 'ieee_legit', 'rule_based_synthe
+tic'] ───                                                                                                                                           2026-09-01 22:29:27,227 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: SIRS  [ieee_fraud]
+  Fraud-only cohort (n=1354) — AUC-PR not applicable.
+  Detection rate=0.6182 | Mean score=0.5924 | Flagged 837/1354
+2026-09-01 22:29:27,229 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: SIRS  [ieee_legit]
+  Fraud-only cohort (n=38601) — AUC-PR not applicable.
+  Detection rate=0.0065 | Mean score=0.0917 | Flagged 250/38601
+2026-09-01 22:29:27,230 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: SIRS  [rule_based_synthetic]
+  Fraud-only cohort (n=3045) — AUC-PR not applicable.
+  Detection rate=0.9984 | Mean score=0.8833 | Flagged 3040/3045
+2026-09-01 22:29:27,231 [INFO] pipeline — SIRS OOD approximation: ensemble_weight=0.795 applied to XGBoost probs
+2026-09-01 22:29:27,232 [INFO] evaluation.metrics — ─── Disaggregated evaluation (SIRS (approx)) — 1 cohorts: [np.str_('faker_ood_probe')] ───
+2026-09-01 22:29:27,233 [INFO] evaluation.metrics — ────────────────────────────────────────────────────────────
+  Model: SIRS (approx)  [faker_ood_probe]
+  Fraud-only cohort (n=3000) — AUC-PR not applicable.
+  Detection rate=0.1257 | Mean score=0.2021 | Flagged 377/3000
+2026-09-01 22:29:27,241 [INFO] pipeline —
+══════════════════════════════════════════════════════════════════════
+  DISAGGREGATED EVALUATION (Generator-Disjoint, 3 models)
+══════════════════════════════════════════════════════════════════════
+                      model_name               cohort  n_cohort aucpr   f1  recall precision  mcc roc_auc  detection_rate  mean_score  n_flagged  n_
+fraud_detected  n_fraud_total  n_false_alerts                                                                                                                  XGBoost  [ieee_fraud]           ieee_fraud      1354  None None  0.5753      None None    None          0.5753      0.5769        779    
+           779           1354               0                                                                                                                  XGBoost  [ieee_legit]           ieee_legit     38601  None None  0.0047      None None    None          0.0047      0.0207        181    
+           181          38601               0                                                                                                        XGBoost  [rule_based_synthetic] rule_based_synthetic      3045  None None  0.9984      None None    None          0.9984      0.9981       3040    
+          3040           3045               0                                                                                                             XGBoost  [faker_ood_probe]      faker_ood_probe      3000  None None  0.1767      None None    None          0.1767      0.2541        530    
+           530           3000               0                                                                                                                 LightGBM  [ieee_fraud]           ieee_fraud      1354  None None  0.5916      None None    None          0.5916      0.6012        801    
+           801           1354               0                                                                                                                 LightGBM  [ieee_legit]           ieee_legit     38601  None None  0.0054      None None    None          0.0054      0.0302        208    
+           208          38601               0                                                                                                       LightGBM  [rule_based_synthetic] rule_based_synthetic      3045  None None  0.9980      None None    None          0.9980      0.9977       3039    
+          3039           3045               0                                                                                                            LightGBM  [faker_ood_probe]      faker_ood_probe      3000  None None  0.9987      None None    None          0.9987      0.9354       2996    
+          2996           3000               0                                                                                                                     SIRS  [ieee_fraud]           ieee_fraud      1354  None None  0.6182      None None    None          0.6182      0.5924        837    
+           837           1354               0                                                                                                                     SIRS  [ieee_legit]           ieee_legit     38601  None None  0.0065      None None    None          0.0065      0.0917        250    
+           250          38601               0                                                                                                           SIRS  [rule_based_synthetic] rule_based_synthetic      3045  None None  0.9984      None None    None          0.9984      0.8833       3040    
+          3040           3045               0                                                                                                       SIRS (approx)  [faker_ood_probe]      faker_ood_probe      3000  None None  0.1257      None None    None          0.1257      0.2021        377    
+           377           3000               0                                                                                                       2026-09-01 22:29:27,242 [INFO] pipeline — Disaggregated metrics saved to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\reports\disag
+gregated_metrics.csv                                                                                                                                2026-09-01 22:29:27,247 [INFO] pipeline —
+╔════════════════════════════════════════════════════════════════════╗
+║  DETECTION GAP ANALYSIS — METHODOLOGY / DISCUSSION PROMPT           ║
+╠════════════════════════════════════════════════════════════════════╣
+║  Real IEEE-CIS fraud detection rate   : 59.5%                             ║
+║  Rule-based synthetic detection rate  : 99.8%                             ║
+║  Faker OOD probe detection rate       : 43.4%                             ║
+╠════════════════════════════════════════════════════════════════════╣
+║  Synthetic − Real gap                 : +40.3%                            ║
+║  >> LARGE GAP: model detects synthetic artefacts more         ║
+║     easily than genuine fraud.  Discuss in §Methodology:       ║
+║     (a) artefact-fingerprint hypothesis (Mungai 2024);         ║
+║     (b) real fraud diversity vs manufactured normality;        ║
+║     (c) OOD transfer gap (Faker vs rule-based) quantifies      ║
+║         how much of the score is artefact vs genuine signal.   ║
+╚════════════════════════════════════════════════════════════════════╝
+2026-09-01 22:29:27,247 [INFO] pipeline — ⏱  Stage 12b took 0.4 seconds
+2026-09-01 22:29:27,253 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  STAGE 12C — SYNTHETIC DETECTABILITY CHECK
+══════════════════════════════════════════════════════════════════════
+2026-09-01 22:29:27,534 [INFO] pipeline — Detectability train set: 135146 records (9695 synthetic, 125451 legitimate)
+2026-09-01 22:29:27,630 [INFO] pipeline — Detectability test set: 41646 records (3045 synthetic, 38601 legitimate)
+C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1135: FutureWarning: 'penalty' was deprecate
+d in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', and C=np.inf instead of penalty=None.                                        warnings.warn(
+C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1184: FutureWarning: 'n_jobs' has no effect 
+since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.                                                         warnings.warn(msg, category=FutureWarning)
+C:\Users\HP\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\linear_model\_logistic.py:406: ConvergenceWarning: lbfgs failed to con
+verge after 500 iteration(s) (status=1):                                                                                                            STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=500).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-09-01 22:29:44,505 [INFO] pipeline — 
+══════════════════════════════════════════════════════════════════════
+  SYNTHETIC DETECTABILITY CHECK (is_synthetic fingerprint)
+══════════════════════════════════════════════════════════════════════
+  Logistic Regression probe on test set
+  AUC-ROC  = 0.9965
+  AUC-PR   = 0.9589
+  Accuracy = 0.9844
+  Verdict  : STRONG ARTEFACT fingerprint detected (AUC-ROC ≥ 0.90). A linear model can trivially separate synthetic from legitimate records. The mai
+n model may be learning generator artefacts rather than genuine fraud behaviour. Document in §Threats to Validity.                                  ══════════════════════════════════════════════════════════════════════
+2026-09-01 22:29:44,507 [INFO] pipeline — ⏱  Stage 12c took 17.3 seconds
+2026-09-01 22:29:44,520 [INFO] pipeline — Total pipeline time: 9.9 minutes
+
+
+
+& c:/Users/HP/AppData/Local/Python/pythoncore-3.14-64/python.exe "d:/Cybersecurity/Dissertation/Dissertation model v2.0/score_new_applicant.py"
+ation/Dissertation model v2.0/score_new_applicant.py"                                                                                               2026-09-01 22:44:42,789 [INFO] score_new_applicant -- ================================================================
+2026-09-01 22:44:42,789 [INFO] score_new_applicant --   Task B -- New-Applicant SIRS Scored Example
+2026-09-01 22:44:42,789 [INFO] score_new_applicant --   Profile: synthetic
+2026-09-01 22:44:42,789 [INFO] score_new_applicant -- ================================================================
+2026-09-01 22:44:42,789 [INFO] score_new_applicant -- feat_cols loaded: 510 columns.
+2026-09-01 22:44:43,005 [INFO] score_new_applicant -- Training dataset loaded: 215000 rows x 515 columns.
+2026-09-01 22:44:43,043 [INFO] score_new_applicant -- Fabricated 'synthetic' applicant | TransactionAmt=58.88
+2026-09-01 22:44:44,170 [INFO] score_new_applicant -- Graph features (training-restricted): degree=2  component_size=212914  clustering=0.0000  frau
+d_nbr_ratio=0.5000                                                                                                                                  2026-09-01 22:44:44,261 [INFO] score_new_applicant -- Feature engineering on combined frame (215000 training + 1 new)...
+2026-09-01 22:44:51,471 [INFO] score_new_applicant -- Feature engineering complete: 509 columns.
+2026-09-01 22:44:51,508 [INFO] score_new_applicant -- Filled 6 missing feature columns with -999.
+2026-09-01 22:44:51,510 [INFO] score_new_applicant -- Feature vector aligned: 510 columns.
+2026-09-01 22:44:51,516 [INFO] score_new_applicant -- Loading XGBoost...
+2026-09-01 22:44:51,728 [INFO] score_new_applicant -- Loading LightGBM...
+2026-09-01 22:44:51,805 [INFO] score_new_applicant -- Loading IsolationForest...
+2026-09-01 22:44:51,951 [INFO] score_new_applicant -- Loading Autoencoder (input_dim=510)...
+2026-09-01 22:44:54,787 [INFO] src.models.level2_anomaly -- Loaded Autoencoder from D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\mo
+dels\level2_autoencoder.pt (threshold=0.388219)                                                                                                     2026-09-01 22:44:54,787 [INFO] score_new_applicant -- Loading calibrated SIRSScorer...
+2026-09-01 22:44:54,788 [INFO] score_new_applicant -- SIRSScorer initialised. Weights: {'ensemble_score': 0.7952061127596394, 'anomaly_score': 0.148
+6233514195696, 'coherence_score': 0.055358451785101674, 'smoothness_score': 0.0008120840356895037}                                                  2026-09-01 22:44:54,818 [INFO] score_new_applicant -- Ensemble: XGB=0.9736  LGB=0.9982  max=0.9982
+2026-09-01 22:44:54,858 [INFO] score_new_applicant -- Anomaly (ISO+AE): 0.5000
+2026-09-01 22:44:54,859 [INFO] score_new_applicant -- Coherence: raw=1.7047  normalised=0.0000
+2026-09-01 22:44:54,860 [INFO] score_new_applicant -- Smoothness: raw=0.4474  normalised=0.4489
+
+================================================================
+  NEW-APPLICANT SIRS SCORING -- profile='synthetic'
+================================================================
+╔══════ SIRS DECISION REPORT ══════╗
+║ SIRS Score : 0.8684
+║ Risk Tier  : CRITICAL
+╠══════════════════════════════════╣
+║ Supervised Ensemble (XGB/LGB)    : 0.998 (weight=0.80, contrib=0.794)
+║ Anomaly Detection (ISO+AE)       : 0.500 (weight=0.15, contrib=0.074)
+║ Demographic Coherence            : 0.000 (weight=0.06, contrib=0.000)
+║ Behavioural Smoothness           : 0.449 (weight=0.00, contrib=0.000)
+╚══════════════════════════════════╝
+
+  Component Score Breakdown:
+  Component                                  Score   Weight  Contrib
+  ----------------------------------------------------------------
+  Supervised Ensemble (XGB/LGB max)         0.9982   0.7952   0.7937
+  Anomaly Detection (IsoForest + AE)        0.5000   0.1486   0.0743
+  Demographic Coherence (device share)      0.0000   0.0554   0.0000
+  Behavioural Smoothness (mfg normality)    0.4489   0.0008   0.0004
+
+  SIRS Thresholds:
+  LOW>=0.25  MEDIUM>=0.50  HIGH>=0.70  CRITICAL>=0.85
+================================================================
+
+2026-09-01 22:44:54,863 [INFO] score_new_applicant -- Report saved to D:\Cybersecurity\Dissertation\Dissertation model v2.0\results\reports\new_appl
+icant_sirs_report_synthetic.txt                                                                                                                     2026-09-01 22:44:54,863 [INFO] score_new_applicant -- DONE -- SIRS=0.8684  Tier=CRITICAL

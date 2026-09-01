@@ -1,15 +1,3 @@
-"""
-src/models/level1_baselines.py — Level 1: Interpretable baseline models.
-
-Implements Logistic Regression and Random Forest as the baseline tier of the
-three-level model hierarchy (lit review §5.1, Ghosh Dastidar et al. 2023).
-
-Both models:
-  - Use balanced class weights (not accuracy-optimised)
-  - Are evaluated with AUC-PR, F1, Recall, MCC — no accuracy
-  - Produce SHAP explanations via src/explainability/shap_analysis.py
-  - Save fitted model artefacts to results/models/
-"""
 
 import logging
 import pickle
@@ -40,14 +28,7 @@ def train_logistic_regression(
     params: dict = cfg.LR_PARAMS,
     save: bool = True,
 ) -> Tuple[Pipeline, Dict]:
-    """
-    Train a Logistic Regression model within an sklearn Pipeline (includes scaling).
-
-    Logistic Regression requires feature scaling; the Pipeline ensures the scaler
-    is fitted only on training data and applied consistently to validation/test sets.
-
-    Returns (fitted_pipeline, metrics_dict).
-    """
+  
     logger.info("Training Logistic Regression...")
 
     pipeline = Pipeline([
@@ -107,12 +88,7 @@ def train_random_forest(
     params: dict = cfg.RF_PARAMS,
     save: bool = True,
 ) -> Tuple[RandomForestClassifier, Dict]:
-    """
-    Train a Random Forest classifier.
-
-    RF does not require scaling. class_weight='balanced' is set by default to handle
-    imbalance at the model level (in addition to any oversampling applied upstream).
-    """
+  
     logger.info("Training Random Forest (n_estimators=%d)...", params["n_estimators"])
 
     rf = RandomForestClassifier(**params)
