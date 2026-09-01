@@ -1,0 +1,7 @@
+model_name,condition,aucpr,f1,recall,mcc,precision,roc_auc,n_features,aucpr_drop_pp
+XGBoost (with_addr2),with_addr2,0.944,0.9114,0.8625,0.9037,0.9661,0.9768,510,
+LightGBM (with_addr2),with_addr2,0.9472,0.9111,0.8761,0.9023,0.949,0.9786,510,
+XGBoost (without_addr2),without_addr2,0.9391,0.9002,0.8711,0.8898,0.9312,0.9759,509,0.49
+LightGBM (without_addr2),without_addr2,0.9474,0.9096,0.8782,0.9004,0.9433,0.9791,509,-0.02
+SIRS (with_addr2),with_addr2,0.9326,0.9128,0.8711,0.9047,0.9587,0.9732,510,
+SIRS (without_addr2),without_addr2,0.9327,0.9068,0.8725,0.8975,0.9439,0.9748,509,-0.01

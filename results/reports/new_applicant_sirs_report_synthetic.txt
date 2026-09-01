@@ -1,0 +1,25 @@
+
+================================================================
+  NEW-APPLICANT SIRS SCORING -- profile='synthetic'
+================================================================
+╔══════ SIRS DECISION REPORT ══════╗
+║ SIRS Score : 0.8329
+║ Risk Tier  : HIGH
+╠══════════════════════════════════╣
+║ Supervised Ensemble (XGB/LGB)    : 0.989 (weight=0.74, contrib=0.734)
+║ Anomaly Detection (ISO+AE)       : 0.500 (weight=0.12, contrib=0.058)
+║ Demographic Coherence            : 0.000 (weight=0.05, contrib=0.000)
+║ Behavioural Smoothness           : 0.444 (weight=0.09, contrib=0.041)
+╚══════════════════════════════════╝
+
+  Component Score Breakdown:
+  Component                                  Score   Weight  Contrib
+  ----------------------------------------------------------------
+  Supervised Ensemble (XGB/LGB max)         0.9893   0.7418   0.7339
+  Anomaly Detection (IsoForest + AE)        0.5000   0.1158   0.0579
+  Demographic Coherence (device share)      0.0000   0.0498   0.0000
+  Behavioural Smoothness (mfg normality)    0.4441   0.0925   0.0411
+
+  SIRS Thresholds:
+  LOW>=0.25  MEDIUM>=0.50  HIGH>=0.70  CRITICAL>=0.85
+================================================================

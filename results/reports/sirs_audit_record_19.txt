@@ -1,0 +1,9 @@
+╔══════ SIRS DECISION REPORT ══════╗
+║ SIRS Score : 0.8452
+║ Risk Tier  : HIGH
+╠══════════════════════════════════╣
+║ Supervised Ensemble (XGB/LGB)    : 1.000 (weight=0.74, contrib=0.742)
+║ Anomaly Detection (ISO+AE)       : 0.283 (weight=0.12, contrib=0.033)
+║ Demographic Coherence            : 0.520 (weight=0.05, contrib=0.026)
+║ Behavioural Smoothness           : 0.483 (weight=0.09, contrib=0.045)
+╚══════════════════════════════════╝

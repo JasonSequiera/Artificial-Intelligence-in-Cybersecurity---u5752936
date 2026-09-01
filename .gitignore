@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data files (too large for GitHub; provide download instructions in README)
+Data/
+data/processed/
+data/synthetic/
+*.parquet
+*.csv.gz
+
+# Trained model artefacts (large binary files)
+results/models/*.pkl
+results/models/*.pt
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment / secrets
+.env
+*.env
+openai_key.txt
+
+# Keep results structure but not large files
+!results/reports/
+!results/plots/

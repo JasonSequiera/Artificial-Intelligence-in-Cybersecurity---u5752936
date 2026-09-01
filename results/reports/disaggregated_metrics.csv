@@ -1,0 +1,13 @@
+model_name,cohort,n_cohort,aucpr,f1,recall,precision,mcc,roc_auc,detection_rate,mean_score,n_flagged,n_fraud_detected,n_fraud_total,n_false_alerts
+XGBoost  [ieee_fraud],ieee_fraud,1354,,,0.5569,,,,0.5569,0.5671,754,754,1354,0
+XGBoost  [ieee_legit],ieee_legit,38601,,,0.0034,,,,0.0034,0.0108,133,133,38601,0
+XGBoost  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9984,,,,0.9984,0.9979,3040,3040,3045,0
+XGBoost  [faker_ood_probe],faker_ood_probe,3000,,,0.002,,,,0.002,0.0122,6,6,3000,0
+LightGBM  [ieee_fraud],ieee_fraud,1354,,,0.6078,,,,0.6078,0.6141,823,823,1354,0
+LightGBM  [ieee_legit],ieee_legit,38601,,,0.007,,,,0.007,0.0425,270,270,38601,0
+LightGBM  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9987,,,,0.9987,0.998,3041,3041,3045,0
+LightGBM  [faker_ood_probe],faker_ood_probe,3000,,,1.0,,,,1.0,0.9419,3000,3000,3000,0
+SIRS  [ieee_fraud],ieee_fraud,1354,,,0.6359,,,,0.6359,0.6155,861,861,1354,0
+SIRS  [ieee_legit],ieee_legit,38601,,,0.0078,,,,0.0078,0.1479,301,301,38601,0
+SIRS  [rule_based_synthetic],rule_based_synthetic,3045,,,0.9987,,,,0.9987,0.8698,3041,3041,3045,0
+SIRS (approx)  [faker_ood_probe],faker_ood_probe,3000,,,0.0,,,,0.0,0.0091,0,0,3000,0

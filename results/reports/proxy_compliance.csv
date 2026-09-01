@@ -1,0 +1,4 @@
+feature,proxy_flag,shap_importance,action_required
+addr2,True,,REVIEW — potential protected-attribute proxy
+card_age_days,True,,REVIEW — potential protected-attribute proxy
+card_age_missing,True,,REVIEW — potential protected-attribute proxy
